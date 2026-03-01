@@ -1,0 +1,297 @@
+.ds-panel {
+  background: var(--ds-color-surface);
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ds-panel:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-button {
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-md);
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.ds-button:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.ds-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ds-button-primary {
+  background: var(--ds-color-primary);
+  color: var(--ds-color-primary-contrast);
+}
+
+.ds-button-outline {
+  background: transparent;
+  color: var(--ds-color-text);
+  border-color: var(--ds-color-border);
+}
+
+.ds-button-ghost {
+  background: transparent;
+  color: var(--ds-color-primary);
+}
+
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--ds-radius-pill);
+  padding: 0.2rem 0.55rem;
+  font-size: var(--ds-font-size-xs);
+  font-weight: 600;
+}
+
+.ds-input,
+.ds-select,
+.ds-textarea {
+  width: 100%;
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface);
+  color: var(--ds-color-text);
+  padding: 0.625rem 0.75rem;
+}
+
+.ds-input:focus,
+.ds-select:focus,
+.ds-textarea:focus {
+  outline: 2px solid color-mix(in srgb, var(--ds-color-primary) 45%, transparent);
+  border-color: var(--ds-color-primary);
+}
+
+.ds-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--ds-color-border);
+  background: color-mix(in srgb, var(--ds-color-surface) 84%, transparent);
+}
+
+.ds-sidebar {
+  background: var(--ds-color-surface);
+  border-right: 1px solid var(--ds-color-border);
+  min-height: calc(100vh - 65px);
+}
+
+.ds-table-wrap {
+  overflow-x: auto;
+}
+
+.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.ds-table caption {
+  text-align: left;
+  font-weight: 700;
+  color: var(--ds-color-text);
+  padding: 1rem 0.85rem;
+}
+
+.ds-table th,
+.ds-table td {
+  text-align: left;
+  padding: 0.85rem;
+  border-bottom: 1px solid var(--ds-color-border);
+}
+
+.ds-table thead th {
+  background: color-mix(in srgb, var(--ds-color-primary) 10%, var(--ds-color-surface));
+  color: var(--ds-color-text);
+}
+
+.ds-table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--ds-color-surface-2) 35%, transparent);
+}
+
+.ds-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--ds-color-overlay);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  padding: var(--ds-space-4);
+}
+
+.ds-modal {
+  width: min(580px, 100%);
+  background: var(--ds-color-surface);
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-lg);
+  padding: var(--ds-space-6);
+}
+
+.ds-tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.ds-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+  background: var(--ds-color-text);
+  color: var(--ds-color-bg);
+  border-radius: var(--ds-radius-sm);
+  padding: 0.4rem 0.6rem;
+  white-space: nowrap;
+  font-size: var(--ds-font-size-xs);
+}
+
+.ds-tooltip-wrap:hover .ds-tooltip {
+  opacity: 1;
+}
+
+.ds-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--ds-color-border);
+  gap: var(--ds-space-2);
+}
+
+.ds-tab {
+  border: 0;
+  background: transparent;
+  color: var(--ds-color-text-muted);
+  padding: 0.75rem 0.9rem;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.ds-tab-active {
+  color: var(--ds-color-primary);
+  border-bottom-color: var(--ds-color-primary);
+}
+
+.ds-alert {
+  border-radius: var(--ds-radius-md);
+  border: 1px solid var(--ds-color-border);
+  padding: 0.8rem 0.95rem;
+}
+
+.ds-accordion-item {
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-md);
+  overflow: hidden;
+}
+
+.ds-accordion-trigger {
+  border: 0;
+  width: 100%;
+  text-align: left;
+  padding: var(--ds-space-4);
+  background: var(--ds-color-surface);
+  color: var(--ds-color-text);
+  cursor: pointer;
+}
+
+.ds-accordion-content {
+  padding: 0 var(--ds-space-4) var(--ds-space-4);
+  color: var(--ds-color-text-muted);
+}
+
+.ds-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+  border-radius: var(--ds-radius-lg);
+  border: 1px solid var(--ds-color-border);
+  background:
+    radial-gradient(circle at 8% 18%, color-mix(in srgb, var(--ds-color-primary) 24%, transparent), transparent 42%),
+    radial-gradient(circle at 95% 0%, color-mix(in srgb, var(--ds-color-success) 17%, transparent), transparent 35%),
+    var(--ds-color-surface);
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-hero-title {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+.ds-hero-text {
+  margin: 0.75rem 0 0;
+  color: var(--ds-color-text-muted);
+  max-width: 70ch;
+}
+
+.ds-stats-grid {
+  display: grid;
+  gap: var(--ds-space-4);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ds-stat-card {
+  padding: 1rem;
+  border-radius: var(--ds-radius-md);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--ds-color-surface) 82%, var(--ds-color-surface-2)),
+    var(--ds-color-surface)
+  );
+  border: 1px solid var(--ds-color-border);
+}
+
+.ds-stat-label {
+  margin: 0;
+  font-size: var(--ds-font-size-xs);
+  color: var(--ds-color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.ds-stat-value {
+  margin: 0.35rem 0 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.ds-role-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2);
+  margin-bottom: var(--ds-space-4);
+}
+
+.ds-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+@media (max-width: 1024px) {
+  .ds-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ds-hero {
+    padding: 1.2rem;
+  }
+
+  .ds-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

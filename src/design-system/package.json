@@ -1,0 +1,34 @@
+{
+  "name": "@your-scope/lms-design-system",
+  "version": "1.0.0",
+  "description": "Framework-free LMS design system for Next.js projects",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "styles/*.css"
+  ],
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./styles.css": "./styles/index.css"
+  },
+  "files": [
+    "index.js",
+    "tokens.js",
+    "components",
+    "theme",
+    "templates",
+    "styles",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19",
+    "next": ">=16"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
+

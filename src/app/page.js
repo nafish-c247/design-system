@@ -1,66 +1,54 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
+import { Badge, Card } from "../design-system";
+
+const routes = [
+  {
+    href: "/admin",
+    title: "Admin Template",
+    description: "Platform-wide controls for course, instructor, and enrollment management.",
+  },
+  {
+    href: "/instructor",
+    title: "Instructor Template",
+    description: "Assignment workflows, grading views, and course operation screens.",
+  },
+  {
+    href: "/student",
+    title: "Student Template",
+    description: "Learning progress, upcoming tasks, and personalized study dashboard.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="ds-app-shell py-4">
+      <div className="container">
+        <div className="ds-hero mb-6">
+          <div className="d-flex align-center gap-2 mb-3">
+            <Badge tone="success">LMS Design System</Badge>
+            <Badge tone="primary">Route-Based Templates</Badge>
+          </div>
+          <h1 className="ds-hero-title">Choose a Role Template</h1>
+          <p className="ds-hero-text">Each route is reusable across projects and built entirely from your custom components and tokens.</p>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="row">
+          {routes.map((route) => (
+            <div key={route.href} className="col-4 col-md-12 mb-4">
+              <Card
+                title={route.title}
+                footer={
+                  <Link href={route.href} className="ds-button ds-button-primary d-flex justify-center">
+                    Open {route.title}
+                  </Link>
+                }
+              >
+                <p className="text-muted m-0">{route.description}</p>
+              </Card>
+            </div>
+          ))}
         </div>
-      </main>
+      </div>
     </div>
   );
 }
